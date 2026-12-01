@@ -21,7 +21,9 @@ RUN npm run build
 FROM node:24-alpine AS release
 WORKDIR /opt
 
-RUN apk add --no-cache su-exec
+RUN apk add --no-cache su-exec \
+    && apk --no-cache upgrade \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 ENV NODE_ENV=production \
     DEBUG=app:*
