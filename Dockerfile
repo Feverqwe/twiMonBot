@@ -1,6 +1,8 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24-alpine AS base
+ARG NODE_IMAGE=node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+
+FROM ${NODE_IMAGE} AS base
 WORKDIR /opt
 
 ENV NPM_CONFIG_AUDIT=false \
@@ -18,7 +20,7 @@ COPY src ./src
 COPY tsconfig.json ./
 RUN npm run build
 
-FROM node:24-alpine AS release
+FROM ${NODE_IMAGE} AS release
 WORKDIR /opt
 
 RUN apk add --no-cache su-exec \
